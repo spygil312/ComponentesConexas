@@ -1,26 +1,39 @@
 import express from "express";
 import cors from "cors";
 import db from "./database/connection.js";
-import "./database/schema.js";
+import createTables from "./database/schema.js";
 import graphRoutes from "./routes/graphRoutes.js";
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 app.use(cors({
-    origin: "http://localhost:5173"
+    origin: [
+        "http://localhost:5173", 
+        "https://spygil312.github.io"
+    ]
 }));
 
-console.log("Conexión con SQLite establecida:", db.open);
 app.use(express.json());
-
 app.use("/api/graphs", graphRoutes);
+
 app.get("/", (_req, res) => {
     res.json({
         message: "Servidor funcionando correctamente."
     });
 });
 
-app.listen(PORT, () => {
-    console.log(`Servidor ejecutándose en http://localhost:${PORT}`);
-});
+const startServer = async () => {
+    try {
+        await createTables();
+
+        app.listen(PORT, "0.0.0.0", () => {
+            console.log(`Servidor ejecutándose en el puerto ${PORT}`);
+        });
+    } catch (error) {
+        console.error("Error al iniciar el servidor:", error);
+        await db.end();
+        process.exit(1);
+    }
+};
+startServer();

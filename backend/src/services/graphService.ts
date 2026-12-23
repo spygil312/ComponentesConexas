@@ -1,63 +1,41 @@
 import db from "../database/connection.js";
 import type { GraphData } from "../interfaces/graph.js";
 
-export function createGraph(graph: GraphData): number {
-    const statement = db.prepare(`
-        INSERT INTO graphs (
-            name, node_count, graph_type, adjacency_matrix, positions
-        ) VALUES (?, ?, ?, ?, ?)
-    `);
+export async function createGraph(graph: GraphData): Promise<number> {
+    const result = await db.query(`
+        INSERT INTO graphs (name, node_count, graph_type, adjacency_matrix, positions) 
+        VALUES ($1, $2, $3, $4, $5)
+        RETURNING id`,
 
-    const result = statement.run(
-        graph.name, graph.nodeCount, graph.graphType, JSON.stringify(graph.adjacencyMatrix),
-        graph.positions === null ? null : JSON.stringify(graph.positions)
+        [graph.name, graph.nodeCount, graph.graphType, JSON.stringify(graph.adjacencyMatrix),
+            graph.positions === null ? null : JSON.stringify(graph.positions)]
     );
-
-    return Number(result.lastInsertRowid);
+    return result.rows[0].id;
 }
 
-export function getGraphs() {
-    const statement = db.prepare(`
-        SELECT id, name, node_count AS nodeCount, graph_type AS graphType,
-            adjacency_matrix AS adjacencyMatrix, positions, created_at AS createdAt
+export async function getGraphs() {
+    const result = await db.query(`
+        SELECT id, name, node_count AS "nodeCount", graph_type AS "graphType",
+            adjacency_matrix AS "adjacencyMatrix", positions, created_at::text AS "createdAt"
         FROM graphs
         ORDER BY id DESC
     `);
-
-    const graphs = statement.all() as {
-        id: number;
-        name: string;
-        nodeCount: number;
-        graphType: string;
-        adjacencyMatrix: string;
-        positions: string | null;
-        createdAt: string;
-    }[];
-
-    return graphs.map(graph => ({
+    
+    return result.rows.map(graph => ({
         ...graph, adjacencyMatrix: JSON.parse(graph.adjacencyMatrix),
         positions: graph.positions === null ? null : JSON.parse(graph.positions)
     }));
 }
 
-export function getGraphById(id: number) {
-    const statement = db.prepare(`
-        SELECT id, name, node_count AS nodeCount, graph_type AS graphType,
-            adjacency_matrix AS adjacencyMatrix, positions, created_at AS createdAt
+export async function getGraphById(id: number) {
+    const result = await db.query(`
+        SELECT id, name, node_count AS "nodeCount", graph_type AS "graphType",
+            adjacency_matrix AS "adjacencyMatrix", positions, created_at::text AS "createdAt"
         FROM graphs
-        WHERE id = ?
-    `);
+        WHERE id = $1`, [id]
+    );
 
-    const graph = statement.get(id) as {
-        id: number;
-        name: string;
-        nodeCount: number;
-        graphType: string;
-        adjacencyMatrix: string;
-        positions: string | null;
-        createdAt: string;
-    } | undefined;
-
+    const graph = result.rows[0];
     if (!graph) return null;
 
     return {
@@ -66,13 +44,10 @@ export function getGraphById(id: number) {
     };
 }
 
-export function deleteGraph(id: number): boolean {
-    const statement = db.prepare(`
+export async function deleteGraph(id: number): Promise<boolean> {
+    const result = await db.query(`
         DELETE FROM graphs
-        WHERE id = ?
-    `);
-    
-    const result = statement.run(id);
-
-    return result.changes > 0;
+        WHERE id = $1`, [id]
+    );
+    return (result.rowCount ?? 0) > 0;
 }
