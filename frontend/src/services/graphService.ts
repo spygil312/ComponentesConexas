@@ -1,6 +1,8 @@
 import type { Graph, SavedGraph } from "../interfaces/graph";
 
-const API_URL = "http://localhost:3000/api/graphs";
+const API_URL = import.meta.env.DEV
+    ? "http://localhost:3000/api/graphs"
+    : "https://componentesconexas.onrender.com/api/graphs";
 
 export async function getGraphs(): Promise<SavedGraph[]> {
     const response = await fetch(API_URL);
