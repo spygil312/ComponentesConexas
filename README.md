@@ -2,6 +2,8 @@
 
 An interactive web application for creating, visualizing, and analyzing directed graphs to identify their strongly connected components using the path matrix.
 
+**Live Application:** https://spygil312.github.io/ComponentesConexas/
+
 ## Features
 
 - Create directed graphs manually or randomly.
@@ -9,6 +11,7 @@ An interactive web application for creating, visualizing, and analyzing directed
 - Calculate the path matrix.
 - Identify strongly connected components step by step.
 - Visualize the algorithm's process and results.
+- Drag and reposition graph nodes interactively.
 - Save, retrieve, and delete graphs.
 - Switch between light and dark themes.
 
@@ -25,8 +28,7 @@ An interactive web application for creating, visualizing, and analyzing directed
 - Node.js
 - Express
 - TypeScript
-- SQLite
-- better-sqlite3
+- PostgreSQL
 
 ## Project Structure
 
@@ -37,7 +39,6 @@ ComponentesConexas/
 │       └── deploy.yml
 │
 ├── backend/
-│   ├── data/
 │   ├── src/
 │   ├── package-lock.json
 │   ├── package.json
@@ -64,32 +65,35 @@ ComponentesConexas/
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/spygil312/ComponentesConexas.git
 cd ComponentesConexas
 ```
 
-### 2. Start the backend
+### 2. Configure the backend
 
 ```bash
 cd backend
 npm install
+```
+
+Create a `.env` file inside the `backend` folder and add your PostgreSQL connection string:
+
+```env
+DATABASE_URL="your_neon_connection_string"
+```
+
+Then run:
+
+```bash
 npm run dev
 ```
 
-The backend runs at:
+### 3. Configure the frontend
 
-`http://localhost:3000`
-
-### 3. Start the frontend
-
-Open a second terminal from the project root:
+Open another terminal:
 
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-
-Vite will provide the local application URL, like:
-
-`http://localhost:5173`
