@@ -32,20 +32,24 @@ An interactive web application for creating, visualizing, and analyzing directed
 
 ```text
 ComponentesConexas/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+│
 ├── backend/
 │   ├── data/
 │   ├── src/
-│   ├── package.json
 │   ├── package-lock.json
+│   ├── package.json
 │   └── tsconfig.json
 │
 ├── frontend/
 │   ├── public/
 │   ├── src/
-│   ├── package.json
-│   ├── package-lock.json
 │   ├── eslint.config.js
 │   ├── index.html
+│   ├── package-lock.json
+│   ├── package.json
 │   ├── tsconfig.app.json
 │   ├── tsconfig.json
 │   ├── tsconfig.node.json
