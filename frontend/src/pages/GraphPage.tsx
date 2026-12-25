@@ -9,7 +9,7 @@ interface GraphPageProps {
     graph: ReturnType<typeof useGraph>;
 }
 
-function GraphPage ({graph}: GraphPageProps) {
+function GraphPage ({ graph }: GraphPageProps) {
     const stage: GraphStage = graph.currentStage;
 
     return (

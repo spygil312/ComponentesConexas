@@ -1,5 +1,4 @@
 import type { AlgorithmStep } from "../../interfaces/algorithm";
-
 import ProcessMatrix from "../matrix/ProcessMatrix";
 import StepNavigation from "./StepNavigation";
 import AlgorithmProgress from "./AlgorithmProgress";
@@ -12,9 +11,7 @@ interface AlgorithmViewerProps {
     onNext: () => void;
 }
 
-function AlgorithmViewer ({step, currentStep, totalSteps, onPrevious, onNext}: 
-    AlgorithmViewerProps) {
-
+function AlgorithmViewer ({ step, currentStep, totalSteps, onPrevious, onNext }: AlgorithmViewerProps) {
     return (
         <section className="algorithm-viewer">
             <h2>5. Componentes conexas</h2>

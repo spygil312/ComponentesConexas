@@ -5,7 +5,7 @@ interface StepNavigationProps {
     onNext: () => void;
 }
 
-function StepNavigation({currentStep, totalSteps, onPrevious, onNext}: StepNavigationProps) {
+function StepNavigation({ currentStep, totalSteps, onPrevious, onNext }: StepNavigationProps) {
     return (
         <div className="step-navigation">
             <button type="button" onClick={onPrevious} 

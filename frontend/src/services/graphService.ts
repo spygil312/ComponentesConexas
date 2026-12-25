@@ -4,17 +4,22 @@ const API_URL = import.meta.env.DEV
     ? "http://localhost:3000/api/graphs"
     : "https://componentesconexas.onrender.com/api/graphs";
 
-export async function getGraphs(): Promise<SavedGraph[]> {
-    const response = await fetch(API_URL);
+function getAuthHeaders(token: string, json = false): HeadersInit {
+    return {
+        ...(json && { "Content-Type": "application/json" }),
+        Authorization: `Bearer ${token}`
+    };
+}
 
-    if (!response.ok) {
-        throw new Error("No se pudieron obtener los grafos.");
-    }
+export async function getGraphs(token: string): Promise<SavedGraph[]> {
+    const response = await fetch(API_URL, { headers: getAuthHeaders(token) });
+
+    if (!response.ok) throw new Error("No se pudieron obtener los grafos.");
     return response.json();
 }
 
-export async function createGraph(graph:Graph, name: string): 
-    Promise<{message: string; id: number}> {
+export async function createGraph(graph: Graph, name: string, token: string): 
+    Promise<{ message: string; id: number }> {
 
     const graphData = {
         name, 
@@ -26,32 +31,27 @@ export async function createGraph(graph:Graph, name: string):
 
     const response = await fetch(API_URL, {
         method: "POST",
-        headers: {"Content-Type": "application/json"},
+        headers: getAuthHeaders(token, true),
         body: JSON.stringify(graphData)
     });
 
-    if (!response.ok) {
-        throw new Error("No se pudo guardar el grafo.");
-    }
+    if (!response.ok) throw new Error("No se pudo guardar el grafo.");
     return response.json();
 }
 
-export async function getGraphById(id: number): Promise<SavedGraph> {
-    const response = await fetch(`${API_URL}/${id}`);
+export async function getGraphById(id: number, token: string): Promise<SavedGraph> {
+    const response = await fetch(`${API_URL}/${id}`, { headers: getAuthHeaders(token) });
 
-    if (!response.ok) {
-        throw new Error("No se pudo obtener el grafo.");
-    }
+    if (!response.ok) throw new Error("No se pudo obtener el grafo.");
     return response.json();
 }
 
-export async function deleteGraph(id: number): Promise<{message: string}> {
-    const response = await fetch(`${API_URL}/${id}`, {
-        method: "DELETE"
+export async function deleteGraph(id: number, token: string): Promise<{ message: string }> {
+    const response = await fetch(`${API_URL}/${id}`, { 
+        method: "DELETE",
+        headers: getAuthHeaders(token)
     });
 
-    if (!response.ok) {
-        throw new Error("No se pudo eliminar el grafo.");
-    }
+    if (!response.ok) throw new Error("No se pudo eliminar el grafo.");
     return response.json();
 }

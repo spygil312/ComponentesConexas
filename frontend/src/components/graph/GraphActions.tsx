@@ -8,9 +8,7 @@ interface GraphActionsProps {
     canConfirm: boolean;
 }
 
-function GraphActions({graphType, onGenerate, onClear, onConfirm, canConfirm}: 
-    GraphActionsProps) {
-
+function GraphActions({ graphType, onGenerate, onClear, onConfirm, canConfirm }: GraphActionsProps) {
     return (
         <div className="graph-actions">
             {graphType === "aleatorio" ? (

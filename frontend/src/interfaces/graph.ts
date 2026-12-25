@@ -6,7 +6,6 @@ export type NodeId = number;
 export type AdjacencyMatrix = number[][];
 export type GraphPosition = [x: number, y: number]
 
-// Information required to represent the graph
 export interface Graph {
     nodeCount: NodeCount;
     type: GraphType;

@@ -3,6 +3,7 @@ import cors from "cors";
 import db from "./database/connection.js";
 import createTables from "./database/schema.js";
 import graphRoutes from "./routes/graphRoutes.js";
+import authRoutes from "./routes/authRoutes.js"
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -16,6 +17,7 @@ app.use(cors({
 
 app.use(express.json());
 app.use("/api/graphs", graphRoutes);
+app.use("/api/auth", authRoutes);
 
 app.get("/", (_req, res) => {
     res.json({

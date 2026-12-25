@@ -1,4 +1,5 @@
 import type { SavedGraph } from "../../interfaces/graph";
+import { useAuth } from "../../context/AuthContext";
 
 interface SavedGraphsProps {
     graphs: SavedGraph[];
@@ -6,11 +7,9 @@ interface SavedGraphsProps {
     onDelete: (id: number) => void;
 }
 
-// SQLite timestamps are UTC; this display them in Lima-Peru time
+// Display timestamps in Lima-Peru time
 function formatDate(date: string): string {
-    const utcDate = new Date(date.replace(" ", "T") + "Z");
-
-    return utcDate.toLocaleString("es-PE", {
+    return new Date(date).toLocaleString("es-PE", {
         timeZone: "America/Lima",
         day: "2-digit",
         month: "2-digit",
@@ -22,7 +21,11 @@ function formatDate(date: string): string {
     });
 }
 
-function SavedGraphs({graphs, onLoad, onDelete}: SavedGraphsProps) {
+function SavedGraphs({ graphs, onLoad, onDelete }: SavedGraphsProps) {
+    const { isAuthenticated } = useAuth();
+
+    if (!isAuthenticated) return null;
+
     return(
         <section className="saved-graphs">
             <h2>Grafos guardados</h2>

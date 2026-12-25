@@ -12,6 +12,8 @@ An interactive web application for creating, visualizing, and analyzing directed
 - Identify strongly connected components step by step.
 - Visualize the algorithm's process and results.
 - Drag and reposition graph nodes interactively.
+- User registration and authentication.
+- Secure graph storage for authenticated users.
 - Save, retrieve, and delete graphs.
 - Switch between light and dark themes.
 
@@ -29,6 +31,8 @@ An interactive web application for creating, visualizing, and analyzing directed
 - Express
 - TypeScript
 - PostgreSQL
+- JWT
+- bcrypt
 
 ## Project Structure
 
@@ -76,10 +80,11 @@ cd backend
 npm install
 ```
 
-Create a `.env` file inside the `backend` folder and add your PostgreSQL connection string:
+Create a `.env` file inside the `backend` folder and add your environment variables:
 
 ```env
 DATABASE_URL="your_neon_connection_string"
+JWT_SECRET="your_secret_key"
 ```
 
 Then run:

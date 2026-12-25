@@ -5,7 +5,7 @@ interface MatrixEditorProps {
     onMatrixChange: (matrix: AdjacencyMatrix) => void;
 }
 
-function MatrixEditor({matrix, onMatrixChange}: MatrixEditorProps) {
+function MatrixEditor({ matrix, onMatrixChange }: MatrixEditorProps) {
     function toggleConnection(rowIndex: number, columnIndex: number) {
         const updatedMatrix = matrix.map(row => [...row]);
 

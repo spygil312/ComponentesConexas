@@ -3,7 +3,7 @@ interface AlgorithmControlsProps {
     disabled?: boolean;
 }
 
-function AlgorithmControls({onExecute, disabled = false}: AlgorithmControlsProps) {
+function AlgorithmControls({ onExecute, disabled = false }: AlgorithmControlsProps) {
     return(
         <div className="algorithm-controls">
             <button type="button" className="algorithm-link" onClick={onExecute} 

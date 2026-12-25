@@ -2,7 +2,7 @@ interface WorkAreaProps {
     children: React.ReactNode;
 }
 
-function WorkArea({children}: WorkAreaProps) {
+function WorkArea({ children }: WorkAreaProps) {
     return(
         <main className="work-area">
             {children}

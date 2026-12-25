@@ -16,7 +16,7 @@ const COLORS: string[] = [
     "#8d6e63"
 ];
 
-function countOnes(row: number[]):number {
+function countOnes(row: number[]): number {
     return row.reduce((total, value) => total + value, 0);
 }
 
@@ -84,7 +84,7 @@ export function calculateComponents(adjacencyMatrix: AdjacencyMatrix): Algorithm
         blocks: []
     });
 
-    // Sort the rows by the number of 1s
+    // Order rows by how many nodes each node can reach
     const rowCounts = pathsMatrix.map(row => countOnes(row));
 
     const compareRows = (a: number, b: number): number => { 
@@ -194,5 +194,5 @@ export function calculateComponents(adjacencyMatrix: AdjacencyMatrix): Algorithm
         return COLORS[componentIndex % COLORS.length];
     });
 
-    return {steps, components, nodeColors};
+    return { steps, components, nodeColors };
 }

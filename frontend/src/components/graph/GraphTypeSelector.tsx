@@ -4,7 +4,7 @@ interface GraphTypeSelectorProps {
     onGraphTypeChange: (type: GraphType) => void;
 }
 
-function GraphTypeSelector ({onGraphTypeChange}: GraphTypeSelectorProps) {
+function GraphTypeSelector ({ onGraphTypeChange }: GraphTypeSelectorProps) {
     return (
         <div className="graph-type-selector">
             <button type="button" className="graph-type-button manual" 

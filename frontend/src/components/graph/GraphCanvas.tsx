@@ -8,7 +8,7 @@ interface GraphCanvasProps {
     onPositionsChange: (positions: GraphPosition[]) => void;
 }
 
-function GraphCanvas({positions, matrix, nodeColors = [], onPositionsChange}: GraphCanvasProps) {
+function GraphCanvas({ positions, matrix, nodeColors = [], onPositionsChange }: GraphCanvasProps) {
     function handlePointerDown(event: PointerEvent<SVGGElement>, index: number) {
         event.preventDefault();
         event.currentTarget.setPointerCapture(event.pointerId);
@@ -18,7 +18,7 @@ function GraphCanvas({positions, matrix, nodeColors = [], onPositionsChange}: Gr
 
         const svg: SVGSVGElement = svgElement;
 
-        // Move the node with the pointer, keeping it inside the canvas
+        // Convert screen coordinates to SVG coordinates and keeps the node inside the canvas
         function handlePointerMove(moveEvent: globalThis.PointerEvent) {
             const matrix = svg.getScreenCTM();
             if (!matrix) return;

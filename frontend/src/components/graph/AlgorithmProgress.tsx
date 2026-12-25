@@ -3,7 +3,7 @@ interface AlgorithmProgressProps {
     totalSteps: number;
 }
 
-function AlgorithmProgress({currentStep, totalSteps}: AlgorithmProgressProps) {
+function AlgorithmProgress({ currentStep, totalSteps }: AlgorithmProgressProps) {
     const progress = totalSteps > 0 ? (currentStep + 1) / totalSteps * 100 : 0;
 
     return (

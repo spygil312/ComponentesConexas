@@ -9,7 +9,7 @@ interface ResultsPanelProps {
     onPositionsChange: (positions: GraphPosition[]) => void;
 }
 
-function ResultsPanel ({result, positions, matrix, onPositionsChange}: ResultsPanelProps) {
+function ResultsPanel ({ result, positions, matrix, onPositionsChange }: ResultsPanelProps) {
     if (!result) {
         return (
             <section className="results-panel">

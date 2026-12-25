@@ -4,7 +4,7 @@ interface AdjacencyMatrixProps {
     matrix: Matrix;
 }
 
-function AdjacencyMatrix({matrix}: AdjacencyMatrixProps) {
+function AdjacencyMatrix({ matrix }: AdjacencyMatrixProps) {
     return (
         <div className="matrix-container">
             <table className="adjacency-matrix">

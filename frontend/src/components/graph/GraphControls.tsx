@@ -6,7 +6,7 @@ interface GraphControlsProps {
     onNodeCountChange: (count: NodeCount) => void;
 }
 
-function GraphControls({nodeCount, onNodeCountChange}: GraphControlsProps) {
+function GraphControls({ nodeCount, onNodeCountChange }: GraphControlsProps) {
     const nodeOptions: NodeCount[] = [4, 5, 6, 7, 8, 9, 10, 11, 12];
     const [selectedCount, setSelectedCount] = useState<NodeCount | null>(nodeCount);
 

@@ -7,9 +7,8 @@ function useTheme() {
         try {
             const savedTheme = localStorage.getItem("componentes-conexas-theme");
 
-            if (savedTheme === "light" || savedTheme === "dark") {
-                return savedTheme;
-            }
+            if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
+
         } catch (error) {
             console.warn("No se pudo leer la preferencia de tema guardada.", error);
         }
@@ -29,7 +28,7 @@ function useTheme() {
   function toggleTheme() {
       setTheme(currentTheme => currentTheme === "light" ? "dark" : "light");
   }
-  return {theme, toggleTheme};
+  return { theme, toggleTheme };
 }
 
 export default useTheme;

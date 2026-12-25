@@ -4,7 +4,7 @@ interface ProcessMatrixProps {
     step: AlgorithmStep;
 }
 
-function ProcessMatrix({step}: ProcessMatrixProps) {
+function ProcessMatrix({ step }: ProcessMatrixProps) {
     return (
         <div className="process-matrix">
             <h3>{step.title}</h3>

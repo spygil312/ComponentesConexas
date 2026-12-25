@@ -1,6 +1,5 @@
 import { useState } from "react";
 import type useGraph from "../../hooks/useGraph";
-
 import GraphCanvas from "./GraphCanvas";
 import GraphControls from "./GraphControls";
 import GraphTypeSelector from "./GraphTypeSelector";
@@ -8,16 +7,18 @@ import GraphActions from "./GraphActions";
 import MatrixEditor from "../matrix/MatrixEditor";
 import AdjacencyMatrix from "../matrix/AdjacencyMatrix";
 import AlgorithmControls from "./AlgorithmControls";
+import { useAuth } from "../../context/AuthContext";
 
 interface GraphEditorProps {
     graph: ReturnType<typeof useGraph>;
 }
 
-function GraphEditor({graph}: GraphEditorProps) {
-    const {nodeCount, graphType, matrix, positions, algorithmResult, currentStage, 
+function GraphEditor({ graph }: GraphEditorProps) {
+    const { nodeCount, graphType, matrix, positions, algorithmResult, currentStage, 
         changeNodeCount, changeGraphType, generateGraph, clearGraph, updateMatrix, 
-        updatePositions, executeAlgorithm, confirmGraph} = graph;
+        updatePositions, executeAlgorithm, confirmGraph } = graph;
     
+    const { isAuthenticated } = useAuth();
     const [graphName, setGraphName] = useState("");
 
     async function handleSaveGraph() {
@@ -92,17 +93,19 @@ function GraphEditor({graph}: GraphEditorProps) {
             {currentStage === "matriz" && (
                 <>
                     <h2>4. Matriz y grafo asociado</h2>
-                    <div className="save-graph-section">
-                        <div className="save-graph-form">
-                            <label htmlFor="graph-name">Nombre del grafo: </label>
-                            <input id="graph-name" type="text" value={graphName} 
-                                onChange={(event) => setGraphName(event.target.value)}
-                                placeholder=" Ej. Grafo de prueba"/>
+                    {isAuthenticated && (
+                        <div className="save-graph-section">
+                            <div className="save-graph-form">
+                                <label htmlFor="graph-name">Nombre del grafo: </label>
+                                <input id="graph-name" type="text" value={graphName} 
+                                    onChange={(event) => setGraphName(event.target.value)}
+                                    placeholder=" Ej. Grafo de prueba"/>
+                            </div>
+                            <button type="button" className="save-graph-button" 
+                                onClick={handleSaveGraph} 
+                                disabled={!graphName.trim()}>Guardar grafo</button>
                         </div>
-                        <button type="button" className="save-graph-button" 
-                            onClick={handleSaveGraph} 
-                            disabled={!graphName.trim()}>Guardar grafo</button>
-                    </div>
+                    )}
 
                     <div className="graph-workspace">
                         <div className="graph-workspace-section">

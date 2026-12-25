@@ -1,6 +1,5 @@
 import type { AdjacencyMatrix, NodeId } from "./graph";
 
-// Steps to display
 export interface AlgorithmStep {
     title: string;
     description: string;
@@ -11,7 +10,6 @@ export interface AlgorithmStep {
     blocks: ComponentBlock[];
 }
 
-// Block within the array (component)
 export interface ComponentBlock {
     start: number;
     end: number;

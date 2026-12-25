@@ -1,6 +1,6 @@
 import type { NodeCount, AdjacencyMatrix, GraphPosition } from "../interfaces/graph";
 
-function randomInt(min:number, max: number): number {
+function randomInt(min: number, max: number): number {
     return min + Math.floor(Math.random() * (max - min + 1));
 }
 
@@ -25,10 +25,9 @@ export function generateRandomGraph(n: NodeCount): {
             count++;
         }
     }
-    return {matrix, connections: totalConnections};
+    return { matrix, connections: totalConnections };
 }
 
-// Place nodes randomly while keeping them apart
 export function generateRandomPositions(
     n: NodeCount, 
     canvasSize: number = 320, 

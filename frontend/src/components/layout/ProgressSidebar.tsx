@@ -9,7 +9,7 @@ interface ProgressProps {
     hasResult: boolean;
 }
 
-const STEPS: {id: GraphStage; label: string}[] = [
+const STEPS: { id: GraphStage; label: string }[] = [
     {id: "nodos", label: "Número de nodos"},
     {id: "tipo", label: "Tipo de grafo"},
     {id: "generar", label: "Generar grafo"},
@@ -18,8 +18,8 @@ const STEPS: {id: GraphStage; label: string}[] = [
     {id: "resultado", label: "Resultado final"},
 ];
 
-function ProgressSidebar({currentStage, onNavigate, nodeCount, graphType, hasGraph, 
-    hasResult}: ProgressProps) {
+function ProgressSidebar({ currentStage, onNavigate, nodeCount, graphType, hasGraph, hasResult }: 
+    ProgressProps) {
 
     function isUnlocked(stage: GraphStage): boolean {
         switch(stage) {
